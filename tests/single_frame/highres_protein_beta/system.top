@@ -1,0 +1,13 @@
+#include "../../../itp/martini_v3.0.0_HighResBeta.itp"
+#include "../../../itp/martini_v3.0.0_solvents_v1.itp"
+#include "../../../itp/martini_v3.0.0_ions_v1.itp"
+#include "molecule_0.itp"
+
+[ system ]
+High resolution protein backbone
+
+[ molecules ]
+molecule_0    1
+W 936
+NA 10
+CL 10

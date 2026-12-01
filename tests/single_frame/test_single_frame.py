@@ -33,12 +33,15 @@ r_tol = 2e-3  # distance tolerance
 # probably different interpolation in OpenMM and GROMACS
 # this is somehow made worse if there are bonds involved?
 #
+# highres protein beta:
+# 1e-4> relative difference in forces, possibly cmap interpolation caused?
+#
 # cutoff_LJ:
 # if there is a pair of atoms exactly at the LJ cutoff,
 # forces can be 0 or not differently in GROMACS and OpenMM
 
 etol_override = {"CNAP": 3e-5}
-ftol_override = {"cmap": 1e-2, "cutoff_LJ": 0}
+ftol_override = {"cmap": 1e-2, "highres_protein_beta": 1e-4, "cutoff_LJ": 0}
 
 cutoff_nm = 1.1
 
@@ -52,6 +55,7 @@ def rootdir(request: pytest.FixtureRequest) -> str:
 tests = [
     # == non martini 3 tests ==
     # note: support for these may be preliminary - an entry here alone does not mean full support.
+    "highres_protein_beta",
     "openff-simple",
     "martini2",
     "comb_rule_1",
